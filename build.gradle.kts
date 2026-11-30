@@ -1,23 +1,19 @@
-plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-}
-android {
-    namespace = "com.arbazkhan.cricketai"
-    compileSdk = 34
-    defaultConfig {
-        applicationId = "com.arbazkhan.cricketai"
-        minSdk = 26
-        targetSdk = 34
-        versionCode = 1
-        versionName = "1.0 by ARBAZ KHAN"
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
     }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+    plugins {
+        id("com.android.application") version "8.5.2"
+        id("org.jetbrains.kotlin.android") version "1.9.24"
     }
-    kotlinOptions { jvmTarget = "17" }
 }
-dependencies {
-    implementation("com.google.mlkit:pose-detection:18.0.0-beta4")
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
 }
+rootProject.name = "CricketAI"
+include(":app")
